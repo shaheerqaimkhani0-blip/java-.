@@ -1,0 +1,160 @@
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0a0a0a;
+    background-image: radial-gradient(circle at top left, #1a1a1a, #000);
+    color: #fff;
+    padding: 20px;
+}
+
+.container{
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* CLOCK */
+.clock-box{
+    flex: 1;
+    min-width: 320px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 25px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0,255,255,0.15);
+    transition: 0.3s ease;
+}
+
+.clock-box:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 0 40px rgba(0,255,255,0.25);
+}
+
+#time{
+    font-size: 4rem;
+    font-weight: 700;
+    color: #00f7ff;
+    text-shadow:
+        0 0 10px #00f7ff,
+        0 0 20px #00f7ff,
+        0 0 40px #00f7ff;
+}
+
+#full-date{
+    margin-top: 15px;
+    font-size: 1.1rem;
+    color: #bdbdbd;
+}
+
+/* CALENDAR */
+.calendar{
+    flex: 1;
+    min-width: 350px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    padding: 25px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 0 30px rgba(255,255,255,0.08);
+}
+
+.calendar-header{
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#month-year{
+    color: #00f7ff;
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* DAYS NAME */
+.days-of-weeks{
+    display: grid;
+    grid-template-columns: repeat(7,1fr);
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.days-of-weeks div{
+    color: #888;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+/* CALENDAR GRID */
+.calendar-days{
+    display: grid;
+    grid-template-columns: repeat(7,1fr);
+    gap: 10px;
+}
+
+.calendar-days div{
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    font-weight: 500;
+    background: rgba(255,255,255,0.03);
+}
+
+.calendar-days div:hover{
+    background: #00f7ff;
+    color: #000;
+    transform: scale(1.08);
+    box-shadow: 0 0 15px #00f7ff;
+}
+
+/* TODAY */
+.calendar-days .today{
+    background: #00f7ff;
+    color: #000;
+    font-weight: 700;
+    box-shadow: 0 0 20px #00f7ff;
+}
+
+/* EMPTY BOXES */
+.calendar-days .empty{
+    background: transparent;
+    cursor: default;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .container{
+        flex-direction: column;
+    }
+
+    #time{
+        font-size: 3rem;
+    }
+
+    .clock-box,
+    .calendar{
+        width: 100%;
+    }
+}
